@@ -5,11 +5,11 @@
             <titleStmt>
                 <title level="a" type="main" xml:lang="de">Transkription , 300v</title>
                 <title level="a" type="main" xml:lang="en">Transcription , 300v</title>
-                <title level="m" type="main" xml:lang="en">
-                    Karl Kraus: Der Hort der Republik – Digital Genetic Edition
-                </title>
                 <title level="m" type="main" xml:lang="de">
                     Karl Kraus: Der Hort der Republik – Digitale Genetische Edition
+                </title>
+                <title level="m" type="main" xml:lang="en">
+                    Karl Kraus: Der Hort der Republik – Digital Genetic Edition
                 </title>
                 <respStmt>
                     <resp xml:lang="de">Transkription, Codierung</resp>
@@ -128,7 +128,7 @@
                     <physDesc>
                         <objectDesc>
                             <supportDesc>
-                                <support>fmfd</support>
+                                <support>Fahne auf Makulatur der "Fackel", Doppelblatt</support>
                                 <extent>
                                     <dimensions type="leaf" unit="mm">
                                         <height/>
