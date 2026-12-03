@@ -73,8 +73,6 @@
                     <licence target="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</licence>
                 </availability>
                 <date>2027</date>
-                <idno type="ID" subtype="hdr">{{ hdr_id }}</idno>
-                <idno type="filename" subtype="hdr">{{ idno }}.xml</idno>
                 <idno type="URL" subtype="hdr">{hdr url of archival view, includes filename}</idno>
                 <idno type="ID" subtype="transkribus">{tbd}</idno>
             </publicationStmt>
