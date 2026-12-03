@@ -1,0 +1,20 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "hdr-data-generated"
+version = "0.1.0"
+description = "Generate XML/TEI from Baserow metadata and page2tei output"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "acdh-tei-pyutils>=2.4.0",
+    "jinja2>=3.0",
+]
+
+[tool.uv]
+managed = true
+
+[tool.hatch.build.targets.wheel]
+packages = ["src"]
