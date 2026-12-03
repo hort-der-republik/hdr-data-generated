@@ -1,0 +1,16 @@
+name: Add detailed TEI header
+on:
+  workflow_dispatch:
+jobs:
+  add_header:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - name: Install the latest version of uv
+        uses: astral-sh/setup-uv@v10.4.2
+      - name: Fetch data and run add header script
+        run: ./src/fetch_and_process.sh
+      - name: Commit data
+        uses: stefanzweifel/git-auto-commit-action@v7
+        with:
+          commit_message: Data update
