@@ -6,5 +6,4 @@ dist/
 build/
 .DS_Store
 *.egg
-data/
 tmp/
