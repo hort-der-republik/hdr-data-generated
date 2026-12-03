@@ -3,8 +3,8 @@
     <teiHeader>
         <fileDesc>
             <titleStmt>
-                <title level="a" type="main" xml:lang="de">Transkription {{ sub_dossier_group_de }}, {{ folio_rv }}</title>
-                <title level="a" type="main" xml:lang="en">Transcription {{ sub_dossier_group_en }}, {{ folio_rv }}</title>
+                <title level="a" type="main" xml:lang="de">Transkription {{ sub_dossier[0].sub_dossier_group_de if sub_dossier and sub_dossier[0].sub_dossier_group_de else ''}}, {{ folio_rv }}</title>
+                <title level="a" type="main" xml:lang="en">Transcription {{ sub_dossier[0].sub_dossier_group_en if sub_dossier and sub_dossier[0].sub_dossier_group_en else ''}}, {{ folio_rv }}</title>
                 <title level="m" type="main" xml:lang="en">
                     Karl Kraus: Der Hort der Republik – Digital Genetic Edition
                 </title>
@@ -121,21 +121,21 @@
                     </msIdentifier>
                     <msContents>
                         <msItem>
-                            <ab xml:lang="en">{{ work_label }} – {{ sub_dossier_description_en }}</ab>
-                            <ab xml:lang="de">{{ work_label }} – {{ sub_dossier_description_de }}</ab>
+                            <ab xml:lang="en">{{ work[0].label if work and work[0].label else '' }} – {{ sub_dossier[0].sub_dossier_description_en if sub_dossier and sub_dossier[0].sub_dossier_description_en else '' }}</ab>
+                            <ab xml:lang="de">{{ work[0].label if work and work[0].label else '' }} – {{ sub_dossier[0].sub_dossier_description_de if sub_dossier and sub_dossier[0].sub_dossier_description_de else ''   }}</ab>
                         </msItem>
                     </msContents>
                     <physDesc>
                         <objectDesc>
                             <supportDesc>
-                                <support>{{ carrier_class }}</support>
+                                <support>{{ carrier_class[0].value if carrier_class else 'empty' }}</support>
                                 <extent>
                                     <dimensions type="leaf" unit="mm">
-                                        <height>{{ height_mm }}</height>
-                                        <width>{{ width_mm }}</width>
+                                        <height>{{ carrier[0].height_mm if carrier and carrier[0].height_mm else '' }}</height>
+                                        <width>{{ carrier[0].width_mm if carrier and carrier[0].width_mm else '' }}</width>
                                     </dimensions>
                                 </extent>
-                                <condition>{{ sub_dossier_condition }}</condition>
+                                <condition>{{ sub_dossier[0].condition if sub_dossier and sub_dossier[0].condition else '' }}</condition>
                             </supportDesc>
                         </objectDesc>
                     </physDesc>

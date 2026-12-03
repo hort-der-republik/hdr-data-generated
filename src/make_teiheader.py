@@ -1,8 +1,9 @@
 import json
 from pathlib import Path
 from urllib.request import urlopen
-from jinja2 import Environment, FileSystemLoader
+from jinja2 import Environment, FileSystemLoader, StrictUndefined
 from acdh_tei_pyutils.tei import TeiReader
+import requests
 
 ENTITIES_URL = "https://raw.githubusercontent.com/hort-der-republik/hdr-entities/refs/heads/main/json_dumps/facs.json"
 
@@ -14,10 +15,9 @@ FACS_FILE = TMP_DIR / "facs.json"
 OUT_DIR.mkdir(parents=True, exist_ok=True)
 TMP_DIR.mkdir(exist_ok=True)
 
-env = Environment(loader=FileSystemLoader("src/templates"))
+env = Environment(loader=FileSystemLoader("src/templates"), undefined=StrictUndefined)
 template = env.get_template("tei_header.xml")
 
-import requests
 
 facs_data = requests.get(ENTITIES_URL).json()
 with open(FACS_FILE, "w", encoding="utf-8") as fp:
