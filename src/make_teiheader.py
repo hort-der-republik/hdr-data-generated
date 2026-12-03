@@ -1,29 +1,30 @@
 import json
 from pathlib import Path
+from urllib.request import urlopen
 from jinja2 import Environment, FileSystemLoader
 from acdh_tei_pyutils.tei import TeiReader
 
-FACSDATA_SOURCE = "facs.json"
-
+ENTITIES_URL = "https://raw.githubusercontent.com/hort-der-republik/hdr-entities/refs/heads/main/json_dumps/facs.json"
 
 OUT_DIR = Path("data") / "editions"
-INPUT_DIR = Path("data") / "tei"
+TMP_DIR = Path("tmp")
+INPUT_DIR = TMP_DIR / "hdr-page2tei-playground-main" / "tei"
+FACS_FILE = TMP_DIR / "facs.json"
 
 OUT_DIR.mkdir(parents=True, exist_ok=True)
+TMP_DIR.mkdir(exist_ok=True)
 
 env = Environment(loader=FileSystemLoader("src/templates"))
 template = env.get_template("tei_header.xml")
 
 import requests
 
-facs_data = requests.get(
-    f"https://raw.githubusercontent.com/hort-der-republik/hdr-entities/refs/heads/main/json_dumps/{FACSDATA_SOURCE}"
-).json()
-with open(FACSDATA_SOURCE, "w", encoding="utf-8") as fp:
+facs_data = requests.get(ENTITIES_URL).json()
+with open(FACS_FILE, "w", encoding="utf-8") as fp:
     json.dump(facs_data, fp, ensure_ascii=False)
 
 for facs_id, facs_info in facs_data.items():
-    # Option 1: Use idno for temporary filenames (current approach)
+    # Use idno for temporary filenames (current approach)
     idno = facs_info.get("idno", "")
     idno_stripped = idno.lstrip("0") or "0"
     xml_files = list(INPUT_DIR.glob(f"*_{idno_stripped}.xml"))
