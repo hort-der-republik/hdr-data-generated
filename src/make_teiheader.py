@@ -27,11 +27,12 @@ for facs_id, facs_info in facs_data.items():
     # Use idno for temporary filenames (current approach)
     idno = facs_info.get("idno", "")
     idno_stripped = idno.lstrip("0") or "0"
+    hdr_id = facs_info.get("hdr_id", "")
     xml_files = list(INPUT_DIR.glob(f"*_{idno_stripped}.xml"))
-    output_filename = f"{idno_stripped}.xml"
+    output_filename = f"{hdr_id}.xml"
 
     # Later: Use hdr_id for final filenames
-    # hdr_id = facs_info.get("hdr_id", "")
+
     # xml_files = list(INPUT_DIR.glob(f"{hdr_id}.xml"))
     # output_filename = f"{hdr_id}.xml"
 
