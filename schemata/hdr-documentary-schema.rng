@@ -5,7 +5,7 @@
          xmlns:xlink="http://www.w3.org/1999/xlink"
          datatypeLibrary="http://www.w3.org/2001/XMLSchema-datatypes"
          ns="http://www.tei-c.org/ns/1.0"><!--
-Schema generated from ODD source 2026-12-01T10:19:55Z. . 
+Schema generated from ODD source 2026-12-04T17:07:55Z. . 
 TEI Edition: P5 Version 4.12.0. Last updated on 28th July 2026, revision 113e933e2 
 TEI Edition Location: https://www.tei-c.org/Vault/P5/4.12.0/ 
   
@@ -25,6 +25,15 @@ TEI Edition Location: https://www.tei-c.org/Vault/P5/4.12.0/
             <ref name="model.gLike"/>
             <ref name="model.attributable"/>
             <ref name="model.phrase"/>
+            <ref name="model.global"/>
+         </choice>
+      </zeroOrMore>
+   </define>
+   <define name="macro.phraseSeq.limited">
+      <zeroOrMore>
+         <choice>
+            <text/>
+            <ref name="model.limitedPhrase"/>
             <ref name="model.global"/>
          </choice>
       </zeroOrMore>
@@ -82,6 +91,32 @@ TEI Edition Location: https://www.tei-c.org/Vault/P5/4.12.0/
             <data type="token">
                <param name="pattern">[^\p{C}\p{Z}]+</param>
             </data>
+         </attribute>
+      </optional>
+   </define>
+   <define name="att.canonical.attributes">
+      <ref name="att.canonical.attribute.key"/>
+      <ref name="att.canonical.attribute.ref"/>
+   </define>
+   <define name="att.canonical.attribute.key">
+      <optional>
+         <attribute name="key">
+            <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">provides an externally-defined means of identifying the entity (or entities) being named, using a coded value of some kind.</a:documentation>
+            <data type="string"/>
+         </attribute>
+      </optional>
+   </define>
+   <define name="att.canonical.attribute.ref">
+      <optional>
+         <attribute name="ref">
+            <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">(reference) provides an explicit means of locating a full definition or identity for the entity being named by means of one or more URIs.</a:documentation>
+            <list>
+               <oneOrMore>
+                  <data type="anyURI">
+                     <param name="pattern">\S+</param>
+                  </data>
+               </oneOrMore>
+            </list>
          </attribute>
       </optional>
    </define>
@@ -296,22 +331,44 @@ TEI Edition Location: https://www.tei-c.org/Vault/P5/4.12.0/
       </optional>
    </define>
    <define name="model.nameLike.agent">
-      <notAllowed/>
+      <choice>
+         <ref name="name"/>
+         <ref name="persName"/>
+      </choice>
    </define>
    <define name="model.nameLike.agent_alternation">
-      <notAllowed/>
+      <choice>
+         <ref name="name"/>
+         <ref name="persName"/>
+      </choice>
    </define>
    <define name="model.nameLike.agent_sequence">
-      <empty/>
+      <ref name="name"/>
+      <ref name="persName"/>
    </define>
    <define name="model.nameLike.agent_sequenceOptional">
-      <empty/>
+      <optional>
+         <ref name="name"/>
+      </optional>
+      <optional>
+         <ref name="persName"/>
+      </optional>
    </define>
    <define name="model.nameLike.agent_sequenceOptionalRepeatable">
-      <empty/>
+      <zeroOrMore>
+         <ref name="name"/>
+      </zeroOrMore>
+      <zeroOrMore>
+         <ref name="persName"/>
+      </zeroOrMore>
    </define>
    <define name="model.nameLike.agent_sequenceRepeatable">
-      <notAllowed/>
+      <oneOrMore>
+         <ref name="name"/>
+      </oneOrMore>
+      <oneOrMore>
+         <ref name="persName"/>
+      </oneOrMore>
    </define>
    <define name="model.segLike">
       <choice>
@@ -1104,22 +1161,44 @@ TEI Edition Location: https://www.tei-c.org/Vault/P5/4.12.0/
       </choice>
    </define>
    <define name="model.placeNamePart">
-      <notAllowed/>
+      <choice>
+         <ref name="country"/>
+         <ref name="settlement"/>
+      </choice>
    </define>
    <define name="model.placeNamePart_alternation">
-      <notAllowed/>
+      <choice>
+         <ref name="country"/>
+         <ref name="settlement"/>
+      </choice>
    </define>
    <define name="model.placeNamePart_sequence">
-      <empty/>
+      <ref name="country"/>
+      <ref name="settlement"/>
    </define>
    <define name="model.placeNamePart_sequenceOptional">
-      <empty/>
+      <optional>
+         <ref name="country"/>
+      </optional>
+      <optional>
+         <ref name="settlement"/>
+      </optional>
    </define>
    <define name="model.placeNamePart_sequenceOptionalRepeatable">
-      <empty/>
+      <zeroOrMore>
+         <ref name="country"/>
+      </zeroOrMore>
+      <zeroOrMore>
+         <ref name="settlement"/>
+      </zeroOrMore>
    </define>
    <define name="model.placeNamePart_sequenceRepeatable">
-      <notAllowed/>
+      <oneOrMore>
+         <ref name="country"/>
+      </oneOrMore>
+      <oneOrMore>
+         <ref name="settlement"/>
+      </oneOrMore>
    </define>
    <define name="model.placeStateLike">
       <choice>
@@ -1150,11 +1229,14 @@ TEI Edition Location: https://www.tei-c.org/Vault/P5/4.12.0/
       </oneOrMore>
    </define>
    <define name="model.publicationStmtPart.agency">
-      <notAllowed/>
+      <choice>
+         <ref name="publisher"/>
+      </choice>
    </define>
    <define name="model.publicationStmtPart.detail">
       <choice>
          <ref name="model.ptrLike"/>
+         <ref name="address"/>
       </choice>
    </define>
    <define name="model.quoteLike">
@@ -1216,31 +1298,45 @@ TEI Edition Location: https://www.tei-c.org/Vault/P5/4.12.0/
    <define name="model.respLike">
       <choice>
          <ref name="author"/>
+         <ref name="respStmt"/>
+         <ref name="funder"/>
+         <ref name="principal"/>
       </choice>
    </define>
    <define name="model.addressLike">
-      <notAllowed/>
+      <choice>
+         <ref name="address"/>
+      </choice>
    </define>
    <define name="model.addressLike_alternation">
-      <notAllowed/>
+      <choice>
+         <ref name="address"/>
+      </choice>
    </define>
    <define name="model.addressLike_sequence">
-      <empty/>
+      <ref name="address"/>
    </define>
    <define name="model.addressLike_sequenceOptional">
-      <empty/>
+      <optional>
+         <ref name="address"/>
+      </optional>
    </define>
    <define name="model.addressLike_sequenceOptionalRepeatable">
-      <empty/>
+      <zeroOrMore>
+         <ref name="address"/>
+      </zeroOrMore>
    </define>
    <define name="model.addressLike_sequenceRepeatable">
-      <notAllowed/>
+      <oneOrMore>
+         <ref name="address"/>
+      </oneOrMore>
    </define>
    <define name="model.nameLike">
       <choice>
          <ref name="model.nameLike.agent"/>
          <ref name="model.offsetLike"/>
          <ref name="model.placeStateLike"/>
+         <ref name="model.persNamePart"/>
       </choice>
    </define>
    <define name="model.nameLike_alternation">
@@ -1248,12 +1344,14 @@ TEI Edition Location: https://www.tei-c.org/Vault/P5/4.12.0/
          <ref name="model.nameLike.agent_alternation"/>
          <ref name="model.offsetLike_alternation"/>
          <ref name="model.placeStateLike_alternation"/>
+         <ref name="model.persNamePart_alternation"/>
       </choice>
    </define>
    <define name="model.nameLike_sequence">
       <ref name="model.nameLike.agent_sequence"/>
       <ref name="model.offsetLike_sequence"/>
       <ref name="model.placeStateLike_sequence"/>
+      <ref name="model.persNamePart_sequence"/>
    </define>
    <define name="model.nameLike_sequenceOptional">
       <optional>
@@ -1264,6 +1362,9 @@ TEI Edition Location: https://www.tei-c.org/Vault/P5/4.12.0/
       </optional>
       <optional>
          <ref name="model.placeStateLike_sequenceOptional"/>
+      </optional>
+      <optional>
+         <ref name="model.persNamePart_sequenceOptional"/>
       </optional>
    </define>
    <define name="model.nameLike_sequenceOptionalRepeatable">
@@ -1276,6 +1377,9 @@ TEI Edition Location: https://www.tei-c.org/Vault/P5/4.12.0/
       <zeroOrMore>
          <ref name="model.placeStateLike_sequenceOptionalRepeatable"/>
       </zeroOrMore>
+      <zeroOrMore>
+         <ref name="model.persNamePart_sequenceOptionalRepeatable"/>
+      </zeroOrMore>
    </define>
    <define name="model.nameLike_sequenceRepeatable">
       <oneOrMore>
@@ -1287,6 +1391,9 @@ TEI Edition Location: https://www.tei-c.org/Vault/P5/4.12.0/
       <oneOrMore>
          <ref name="model.placeStateLike_sequenceRepeatable"/>
       </oneOrMore>
+      <oneOrMore>
+         <ref name="model.persNamePart_sequenceRepeatable"/>
+      </oneOrMore>
    </define>
    <define name="model.global">
       <choice>
@@ -1295,6 +1402,13 @@ TEI Edition Location: https://www.tei-c.org/Vault/P5/4.12.0/
          <ref name="model.noteLike"/>
          <ref name="model.global.edit"/>
          <ref name="metamark"/>
+      </choice>
+   </define>
+   <define name="model.addrPart">
+      <choice>
+         <ref name="model.nameLike"/>
+         <ref name="street"/>
+         <ref name="postCode"/>
       </choice>
    </define>
    <define name="model.pPart.data">
@@ -1396,6 +1510,17 @@ TEI Edition Location: https://www.tei-c.org/Vault/P5/4.12.0/
          <ref name="lg"/>
       </choice>
    </define>
+   <define name="model.limitedPhrase">
+      <choice>
+         <ref name="model.hiLike"/>
+         <ref name="model.emphLike"/>
+         <ref name="model.pPart.msdesc"/>
+         <ref name="model.pPart.editorial"/>
+         <ref name="model.ptrLike"/>
+         <ref name="model.phrase.xml"/>
+         <ref name="model.pPart.data"/>
+      </choice>
+   </define>
    <define name="model.sourceDescPart">
       <notAllowed/>
    </define>
@@ -1409,10 +1534,8 @@ TEI Edition Location: https://www.tei-c.org/Vault/P5/4.12.0/
             <sch:rule xmlns="http://www.tei-c.org/ns/1.0"
                       xmlns:sch="http://purl.oclc.org/dsdl/schematron"
                       context="tei:text//tei:p">
-               <sch:assert test="@change and @facs and @rendition">
-                                    p innerhalb von
-                                    text braucht @change, @facs und @rendition.
-                                </sch:assert>
+               <sch:assert test="@change and @facs and @rendition"> p innerhalb von
+                                    text braucht @change, @facs und @rendition. </sch:assert>
             </sch:rule>
          </pattern>
          <pattern xmlns="http://purl.oclc.org/dsdl/schematron"
@@ -1481,8 +1604,7 @@ TEI Edition Location: https://www.tei-c.org/Vault/P5/4.12.0/
          <ref name="hdr.inline"/>
          <ref name="att.global.attribute.xmlid"/>
          <attribute name="rendition">
-            <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">(Darstellungsverweis) verweist auf eine Beschreibung der Darstellung oder Präsentation, die für dieses Element im Quelltext verwendet wurde.
-Suggested values include: 1] #bold; 2] #latin; 3] #letter-spacing; 4] #underline</a:documentation>
+            <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">(Darstellungsverweis) verweist auf eine Beschreibung der Darstellung oder Präsentation, die für dieses Element im Quelltext verwendet wurde.</a:documentation>
             <list>
                <oneOrMore>
                   <choice>
@@ -1494,9 +1616,6 @@ Suggested values include: 1] #bold; 2] #latin; 3] #letter-spacing; 4] #underline
                      <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">(Spationierung) Hervorhebung durch erhöhten Zeichenabstand. </a:documentation>
                      <value>#underline</value>
                      <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">(Unterstreichung) Hervorhebung / Markierung durch Unterstreichung. </a:documentation>
-                     <data type="anyURI">
-                        <param name="pattern">\S+</param>
-                     </data>
                   </choice>
                </oneOrMore>
             </list>
@@ -1553,16 +1672,12 @@ Suggested values include: 1] #bold; 2] #latin; 3] #letter-spacing; 4] #underline
          </group>
          <ref name="att.global.attribute.xmlid"/>
          <attribute name="resp">
-            <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">(responsible party) indicates the agency responsible for the intervention or interpretation, for example an editor or transcriber.
-Suggested values include: 1] #edHdR</a:documentation>
+            <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">(responsible party) indicates the agency responsible for the intervention or interpretation, for example an editor or transcriber.</a:documentation>
             <list>
                <oneOrMore>
                   <choice>
                      <value>#edHdR</value>
                      <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">(Editionsteam Der Hort der Republik) </a:documentation>
-                     <data type="anyURI">
-                        <param name="pattern">\S+</param>
-                     </data>
                   </choice>
                </oneOrMore>
             </list>
@@ -1579,8 +1694,7 @@ Suggested values include: 1] #edHdR</a:documentation>
          <ref name="att.global.facs.attribute.facs"/>
          <ref name="att.dimensions.attributes"/>
          <attribute name="reason">
-            <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">(Grund) gibt den Grund für die Auslassung an.
-Suggested values include: 1] cut; 2] illegible</a:documentation>
+            <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">(Grund) gibt den Grund für die Auslassung an.</a:documentation>
             <list>
                <oneOrMore>
                   <choice>
@@ -1588,9 +1702,6 @@ Suggested values include: 1] cut; 2] illegible</a:documentation>
                      <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">(Schnitt) Lacuna auf Grund von Beschneidung des Trägers. </a:documentation>
                      <value>illegible</value>
                      <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">(Unleserlich) Lacuna auf Grund von Unleserlichkeit.</a:documentation>
-                     <data type="token">
-                        <param name="pattern">[^\p{C}\p{Z}]+</param>
-                     </data>
                   </choice>
                </oneOrMore>
             </list>
@@ -1616,8 +1727,7 @@ Sample values include: 1] rubbing (rubbing); 2] mildew (mildew); 3] smoke (smoke
          <ref name="att.global.facs.attribute.facs"/>
          <optional>
             <attribute name="place">
-               <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">specifies where this item is placed.
-Suggested values include: 1] above; 2] below; 3] inline; 4] overwritten</a:documentation>
+               <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">specifies where this item is placed.</a:documentation>
                <list>
                   <oneOrMore>
                      <choice>
@@ -1629,9 +1739,6 @@ Suggested values include: 1] above; 2] below; 3] inline; 4] overwritten</a:docum
                         <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">(in der Zeile) </a:documentation>
                         <value>overwritten</value>
                         <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">(überschreibend) </a:documentation>
-                        <data type="token">
-                           <param name="pattern">[^\p{C}\p{Z}]+</param>
-                        </data>
                      </choice>
                   </oneOrMore>
                </list>
@@ -1639,8 +1746,7 @@ Suggested values include: 1] above; 2] below; 3] inline; 4] overwritten</a:docum
          </optional>
          <optional>
             <attribute name="rendition">
-               <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">(Darstellungsverweis) verweist auf eine Beschreibung der Darstellung oder Präsentation, die für dieses Element im Quelltext verwendet wurde.
-Suggested values include: 1] #antiqua; 2] #kurrent; 3] #latin; 4] #rotate270</a:documentation>
+               <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">(Darstellungsverweis) verweist auf eine Beschreibung der Darstellung oder Präsentation, die für dieses Element im Quelltext verwendet wurde.</a:documentation>
                <list>
                   <oneOrMore>
                      <choice>
@@ -1652,9 +1758,6 @@ Suggested values include: 1] #antiqua; 2] #kurrent; 3] #latin; 4] #rotate270</a:
                         <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">(Lateinschrift) Handschriftlicher Text in Lateinschrift. </a:documentation>
                         <value>#rotate270</value>
                         <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">(Rotation nach links) Rotation um 270° im Uhrzeigersinn.</a:documentation>
-                        <data type="anyURI">
-                           <param name="pattern">\S+</param>
-                        </data>
                      </choice>
                   </oneOrMore>
                </list>
@@ -1671,27 +1774,19 @@ Suggested values include: 1] #antiqua; 2] #kurrent; 3] #latin; 4] #rotate270</a:
          <ref name="att.global.change.attribute.change"/>
          <optional>
             <attribute name="type">
-               <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">characterizes the element in some sense, using any convenient classification scheme or typology.
-Suggested values include: 1] deselection</a:documentation>
+               <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">characterizes the element in some sense, using any convenient classification scheme or typology.</a:documentation>
                <choice>
                   <value>deselection</value>
                   <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">(Aussonderung) Aussonderung einer Passage im Selektionsprozess - ‚De-Selektion‘. </a:documentation>
-                  <data type="token">
-                     <param name="pattern">[^\p{C}\p{Z}]+</param>
-                  </data>
                </choice>
             </attribute>
          </optional>
          <optional>
             <attribute name="subtype">
-               <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">(subtype) provides a sub-categorization of the element, if needed.
-Suggested values include: 1] implicit</a:documentation>
+               <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">(subtype) provides a sub-categorization of the element, if needed.</a:documentation>
                <choice>
                   <value>implicit</value>
                   <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">(implizit) Streichung, die z. B. grammatikalisch nötig ist, aber nicht durchgeführt wurde (womöglich aufgrund einer Konvention/Gewohnheit). </a:documentation>
-                  <data type="token">
-                     <param name="pattern">[^\p{C}\p{Z}]+</param>
-                  </data>
                </choice>
             </attribute>
          </optional>
@@ -1769,6 +1864,42 @@ Sample values include: 1] rubbing; 2] mildew; 3] smoke</a:documentation>
          <empty/>
       </element>
    </define>
+   <define name="name">
+      <element name="name">
+         <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">(Name, Eigenname) enthält einen Eigennamen in Form eines Nomens oder einer Nominalphrase. [3.6.1. Referring Strings]</a:documentation>
+         <ref name="macro.phraseSeq"/>
+         <ref name="att.global.attribute.xmllang"/>
+         <empty/>
+      </element>
+   </define>
+   <define name="address">
+      <element name="address">
+         <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">(Adresse) enthält eine Postadresse, z. B. eines Verlegers, einer Organisation oder einer Einzelperson. [3.6.2. Addresses 2.2.4. Publication, Distribution, Licensing, etc. 3.12.2.4. Imprint, Size of a Document, and Reprint Information]</a:documentation>
+         <group>
+            <zeroOrMore>
+               <ref name="model.global"/>
+            </zeroOrMore>
+            <oneOrMore>
+               <ref name="model.addrPart"/>
+               <zeroOrMore>
+                  <ref name="model.global"/>
+               </zeroOrMore>
+            </oneOrMore>
+         </group>
+      </element>
+   </define>
+   <define name="street">
+      <element name="street">
+         <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">contains a full street address including any name or number identifying a building as well as the name of the street or route on which it is located. [3.6.2. Addresses]</a:documentation>
+         <ref name="macro.phraseSeq"/>
+      </element>
+   </define>
+   <define name="postCode">
+      <element name="postCode">
+         <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">(Postleitzahl) enthält einen numerischen oder alphanumerischen Schlüssel, der als Teil einer Postadresse zur Vereinfachung der Sortierung oder Zustellung von Postsendungen verwendet wird. [3.6.2. Addresses]</a:documentation>
+         <text/>
+      </element>
+   </define>
    <define name="ptr">
       <element name="ptr">
          <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">(Pointer) Enthält einen Verweis auf eine andere Stelle. [3.7. Simple Links and Cross-References 17.1. Links]</a:documentation>
@@ -1840,16 +1971,12 @@ Sample values include: 1] rubbing; 2] mildew; 3] smoke</a:documentation>
             </list>
          </attribute>
          <attribute name="type">
-            <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">characterizes the element in some sense, using any convenient classification scheme or typology.
-Suggested values include: 1] main; 2] sub</a:documentation>
+            <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">characterizes the element in some sense, using any convenient classification scheme or typology.</a:documentation>
             <choice>
                <value>main</value>
                <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">(Hauptüberschrift) Hauptsächliche Überschrift eines Texts im Gegensatz zu Unterüberschriften oder Zwischenüberschriften. </a:documentation>
                <value>sub</value>
                <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">(Unterüberschrift) [Beschreibung: head/@type = sub].</a:documentation>
-               <data type="token">
-                  <param name="pattern">[^\p{C}\p{Z}]+</param>
-               </data>
             </choice>
          </attribute>
          <empty/>
@@ -1895,14 +2022,10 @@ Elements 7.2.6. Speech Contents]</a:documentation>
          </attribute>
          <optional>
             <attribute name="break">
-               <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">indicates whether or not the element bearing this attribute should be considered to mark the end of an orthographic token in the same way as whitespace.
-Suggested values include: 1] no</a:documentation>
+               <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">indicates whether or not the element bearing this attribute should be considered to mark the end of an orthographic token in the same way as whitespace.</a:documentation>
                <choice>
                   <value>no</value>
                   <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">(Zeilenumbruch ohne Worttrennung) Meist durch Trennstrich angezeigte Worttrennung am Zeilenende. </a:documentation>
-                  <data type="token">
-                     <param name="pattern">[^\p{C}\p{Z}]+</param>
-                  </data>
                </choice>
             </attribute>
          </optional>
@@ -1952,10 +2075,55 @@ Elements]</a:documentation>
          <empty/>
       </element>
    </define>
+   <define name="respStmt">
+      <element name="respStmt">
+         <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">(Angaben zur Verantwortlichkeit) enthält Angaben zur Verantwortlichkeit für den intellektuellen Inhalt eines Textes, einer Edition, einer Aufnahme oder Reihe, wo die spezialisierten Elemente <code xmlns="http://www.w3.org/1999/xhtml"
+                  xmlns:rng="http://relaxng.org/ns/structure/1.0">&lt;author&gt;</code>, <code xmlns="http://www.w3.org/1999/xhtml"
+                  xmlns:rng="http://relaxng.org/ns/structure/1.0">&lt;editor&gt;</code> etc. nicht ausreichen oder unzutreffend sind; auch verwendbar für Informationen zu Individuen oder Organisationen, die bei der Produktion oder Verbreitung eines bibliografischen Objekts eine Rolle gespielt. [3.12.2.2. Titles, Authors, and Editors 2.2.1. The Title Statement 2.2.2. The Edition Statement 2.2.5. The Series Statement]</a:documentation>
+         <group>
+            <choice>
+               <group>
+                  <oneOrMore>
+                     <ref name="resp"/>
+                  </oneOrMore>
+                  <oneOrMore>
+                     <ref name="model.nameLike.agent"/>
+                  </oneOrMore>
+               </group>
+               <group>
+                  <oneOrMore>
+                     <ref name="model.nameLike.agent"/>
+                  </oneOrMore>
+                  <oneOrMore>
+                     <ref name="resp"/>
+                  </oneOrMore>
+               </group>
+            </choice>
+         </group>
+      </element>
+   </define>
+   <define name="resp">
+      <element name="resp">
+         <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">(Verantwortlichkeit) enthält eine Phrase, die die Art der intellektuellen Verantwortung einer Person oder die Rolle einer Organisation bei der Herstellung oder Distribution eines Werkes beschreibt. [3.12.2.2. Titles, Authors, and Editors 2.2.1. The Title Statement 2.2.2. The Edition Statement 2.2.5. The Series Statement]</a:documentation>
+         <ref name="macro.phraseSeq.limited"/>
+         <ref name="att.global.attribute.xmllang"/>
+         <empty/>
+      </element>
+   </define>
    <define name="title">
       <element name="title">
          <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">(Titel) beinhaltet einen Titel eines beliebigen Werks. [3.12.2.2. Titles, Authors, and Editors 2.2.1. The Title Statement 2.2.5. The Series Statement]</a:documentation>
          <ref name="macro.paraContent"/>
+         <ref name="att.global.attribute.xmllang"/>
+         <optional>
+            <attribute name="type">
+               <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">klassifiziert den Titel entsprechend einer geeigneten Typologie.
+Sample values include: 1] main; 2] sub (subordinate); 3] alt (alternate); 4] short; 5] desc (descriptive)</a:documentation>
+               <data type="token">
+                  <param name="pattern">[^\p{C}\p{Z}]+</param>
+               </data>
+            </attribute>
+         </optional>
          <optional>
             <attribute name="level">
                <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">gibt den bibliografischen Typ eines Titels an, d.h. ob er einen Artikel, ein Buch, eine Zeitschrift, eine Reihe oder unpubliziertes Material bezeichnet.</a:documentation>
@@ -1973,6 +2141,15 @@ Elements]</a:documentation>
                </choice>
             </attribute>
          </optional>
+         <empty/>
+      </element>
+   </define>
+   <define name="publisher">
+      <element name="publisher">
+         <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">(Verlag) gibt den Namen der Organisation an, die für die Veröffentlichung und Verbreitung eines bibliografischen Objekts verantwortlich ist. [3.12.2.4. Imprint, Size of a Document, and Reprint Information 2.2.4. Publication, Distribution, Licensing, etc.]</a:documentation>
+         <ref name="macro.phraseSeq"/>
+         <ref name="att.global.attributes"/>
+         <ref name="att.canonical.attributes"/>
          <empty/>
       </element>
    </define>
@@ -2092,6 +2269,22 @@ Elements]</a:documentation>
          </group>
       </element>
    </define>
+   <define name="funder">
+      <element name="funder">
+         <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">(Geldgeber) gibt den Namen einer Einzelperson, Institution oder Organisation an, die für die Finanzierung eines Projekts oder Textes verantwortlich ist. [2.2.1. The Title Statement]</a:documentation>
+         <ref name="macro.phraseSeq.limited"/>
+         <ref name="att.canonical.attributes"/>
+         <empty/>
+      </element>
+   </define>
+   <define name="principal">
+      <element name="principal">
+         <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">(Projektleiter) gibt den Namen des Projektleiters an, der für die Erstellung eines elektronischen Textes verantwortlich ist. [2.2.1. The Title Statement]</a:documentation>
+         <ref name="macro.phraseSeq.limited"/>
+         <ref name="att.canonical.attribute.key"/>
+         <empty/>
+      </element>
+   </define>
    <define name="publicationStmt">
       <element name="publicationStmt">
          <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">(Angaben zur Veröffentlichung) umfasst Angaben zu Veröffentlichung oder Vertrieb eines elektronischen oder sonstigen Textes. [2.2.4. Publication, Distribution, Licensing, etc. 2.2. The File Description]</a:documentation>
@@ -2167,18 +2360,10 @@ Elements]</a:documentation>
          <attribute name="xml:lang">
             <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">(Sprache) gibt die Sprache des Elementinhalts durch ein Tag an, das nach <a xmlns="http://www.w3.org/1999/xhtml"
                   xmlns:rng="http://relaxng.org/ns/structure/1.0"
-                  href="http://www.rfc-editor.org/rfc/bcp/bcp47.txt">BCP 47</a> festgelegt wird.
-Suggested values include: 1] de</a:documentation>
+                  href="http://www.rfc-editor.org/rfc/bcp/bcp47.txt">BCP 47</a> festgelegt wird.</a:documentation>
             <choice>
                <value>de</value>
                <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0"/>
-               <choice>
-                  <data type="language"/>
-                  <choice>
-                     <value/>
-                     <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0"/>
-                  </choice>
-               </choice>
             </choice>
          </attribute>
          <optional>
@@ -2255,8 +2440,7 @@ Suggested values include: 1] de</a:documentation>
          <ref name="att.global.linking.attribute.prev"/>
          <optional>
             <attribute name="type">
-               <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">characterizes the element in some sense, using any convenient classification scheme or typology.
-Suggested values include: 1] add-block; 2] advertisement; 3] article; 4] newspaper-clipping; 5] notepad-paper; 6] print-proof; 7] print-publ</a:documentation>
+               <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">characterizes the element in some sense, using any convenient classification scheme or typology.</a:documentation>
                <choice>
                   <value>add-block</value>
                   <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">(Umfangreiche Ergänzung) Umfangreiche Ergänzung (über Textblock-Grenzen hinweg). </a:documentation>
@@ -2272,9 +2456,6 @@ Suggested values include: 1] add-block; 2] advertisement; 3] article; 4] newspap
                   <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">(Druckfahne) Fahnenabzug zur Korrektur.</a:documentation>
                   <value>print-publ</value>
                   <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">(Publizierte Textstufe) </a:documentation>
-                  <data type="token">
-                     <param name="pattern">[^\p{C}\p{Z}]+</param>
-                  </data>
                </choice>
             </attribute>
          </optional>
@@ -2313,16 +2494,12 @@ Suggested values include: 1] add-block; 2] advertisement; 3] article; 4] newspap
          </attribute>
          <optional>
             <attribute name="type">
-               <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">characterizes the element in some sense, using any convenient classification scheme or typology.
-Suggested values include: 1] deselection; 2] undo</a:documentation>
+               <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">characterizes the element in some sense, using any convenient classification scheme or typology.</a:documentation>
                <choice>
                   <value>deselection</value>
                   <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">(Ende der Aussonderung) Ende einer ausgesonderten Passage.</a:documentation>
                   <value>undo</value>
                   <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">(Ende der Rücknahme) Ende einer von einem zurückgenommenen Eingriff betroffenen Textpassage. </a:documentation>
-                  <data type="token">
-                     <param name="pattern">[^\p{C}\p{Z}]+</param>
-                  </data>
                </choice>
             </attribute>
          </optional>
@@ -2339,32 +2516,24 @@ Suggested values include: 1] deselection; 2] undo</a:documentation>
          <ref name="att.typed.attribute.subtype"/>
          <optional>
             <attribute name="rendition">
-               <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">(Darstellungsverweis) verweist auf eine Beschreibung der Darstellung oder Präsentation, die für dieses Element im Quelltext verwendet wurde.
-Suggested values include: 1] #encircled</a:documentation>
+               <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">(Darstellungsverweis) verweist auf eine Beschreibung der Darstellung oder Präsentation, die für dieses Element im Quelltext verwendet wurde.</a:documentation>
                <list>
                   <oneOrMore>
                      <choice>
                         <value>#encircled</value>
                         <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">(Umrandet) Markierung eines Textsegments durch Umrandung. </a:documentation>
-                        <data type="anyURI">
-                           <param name="pattern">\S+</param>
-                        </data>
                      </choice>
                   </oneOrMore>
                </list>
             </attribute>
          </optional>
          <attribute name="type">
-            <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">characterizes the element in some sense, using any convenient classification scheme or typology.
-Suggested values include: 1] relocation; 2] #crosshead</a:documentation>
+            <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">characterizes the element in some sense, using any convenient classification scheme or typology.</a:documentation>
             <choice>
                <value>relocation</value>
                <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">(Zu verschiebendes Textsegment) </a:documentation>
                <value>#crosshead</value>
                <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">(Zwischentitel) Titel, der keinen eigenen Textblock darstellt, sondern in den Fließtext integriert ist. </a:documentation>
-               <data type="token">
-                  <param name="pattern">[^\p{C}\p{Z}]+</param>
-               </data>
             </choice>
          </attribute>
          <empty/>
@@ -2376,14 +2545,10 @@ Suggested values include: 1] relocation; 2] #crosshead</a:documentation>
          <text/>
          <ref name="att.global.attribute.xmlid"/>
          <attribute name="force">
-            <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">gibt an, in welchem Maß das betreffende Interpunktionszeichen Wörter oder Phrasen gewöhnlich voneinander trennt.
-Suggested values include: 1] weak</a:documentation>
+            <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">gibt an, in welchem Maß das betreffende Interpunktionszeichen Wörter oder Phrasen gewöhnlich voneinander trennt.</a:documentation>
             <choice>
                <value>weak</value>
                <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">(‚Schwacher‘ Trennstrich) Trennstrich, der nicht der Worttrennung am Zeilenende, sondern der Trennung bei zusammengesetzten Nomen dient. </a:documentation>
-               <data type="token">
-                  <param name="pattern">[^\p{C}\p{Z}]+</param>
-               </data>
             </choice>
          </attribute>
          <optional>
@@ -2409,8 +2574,7 @@ Suggested values include: 1] weak</a:documentation>
          <empty/>
          <ref name="att.global.attribute.xmlid"/>
          <attribute name="ref">
-            <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">points to a description of the character or glyph intended.
-Suggested values include: 1] #deleatur; 2] #intervention; 3] #kerning; 4] #relocation; 5] #transposition</a:documentation>
+            <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">points to a description of the character or glyph intended.</a:documentation>
             <choice>
                <value>#deleatur</value>
                <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">(Deleatur-Zeichen) </a:documentation>
@@ -2422,9 +2586,6 @@ Suggested values include: 1] #deleatur; 2] #intervention; 3] #kerning; 4] #reloc
                <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">(Korrekturzeichen ‚Verschieben‘) </a:documentation>
                <value>#transposition</value>
                <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">(Korrekturzeichen ‚Transposition‘) </a:documentation>
-               <data type="anyURI">
-                  <param name="pattern">\S+</param>
-               </data>
             </choice>
          </attribute>
          <empty/>
@@ -2503,8 +2664,7 @@ Suggested values include: 1] #deleatur; 2] #intervention; 3] #kerning; 4] #reloc
          <ref name="att.coordinated.attributes"/>
          <optional>
             <attribute name="type">
-               <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">characterizes the element in some sense, using any convenient classification scheme or typology.
-Suggested values include: 1] newspaper-clipping; 2] notepad-paper; 3] print-proof; 4] print-publ; 5] other</a:documentation>
+               <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">characterizes the element in some sense, using any convenient classification scheme or typology.</a:documentation>
                <choice>
                   <value>newspaper-clipping</value>
                   <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0"/>
@@ -2516,9 +2676,6 @@ Suggested values include: 1] newspaper-clipping; 2] notepad-paper; 3] print-proo
                   <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0"/>
                   <value>other</value>
                   <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0"/>
-                  <data type="token">
-                     <param name="pattern">[^\p{C}\p{Z}]+</param>
-                  </data>
                </choice>
             </attribute>
          </optional>
@@ -2601,14 +2758,10 @@ Suggested values include: 1] newspaper-clipping; 2] notepad-paper; 3] print-proo
          <ref name="att.global.change.attribute.change"/>
          <ref name="att.spanning.attributes"/>
          <attribute name="type">
-            <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">characterizes the element in some sense, using any convenient classification scheme or typology.
-Suggested values include: 1] deselection</a:documentation>
+            <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">characterizes the element in some sense, using any convenient classification scheme or typology.</a:documentation>
             <choice>
                <value>deselection</value>
                <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">(Aussonderung) Aussonderung einer Passage im Selektionsprozess - ‚De-Selektion‘. </a:documentation>
-               <data type="token">
-                  <param name="pattern">[^\p{C}\p{Z}]+</param>
-               </data>
             </choice>
          </attribute>
          <empty/>
@@ -2650,16 +2803,12 @@ Suggested values include: 1] deselection</a:documentation>
          </optional>
          <optional>
             <attribute name="type">
-               <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">classifies the material encoded according to some useful typology.
-Suggested values include: 1] fol; 2] order</a:documentation>
+               <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">classifies the material encoded according to some useful typology.</a:documentation>
                <choice>
                   <value>fol</value>
                   <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">(Foliierung) Nummerierung zur Foliierung des Blattes. </a:documentation>
                   <value>order</value>
                   <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">(Anordnung) Nummerierung zur Herstellung einer Ordnung unter den Elementen der Zitatmontage. </a:documentation>
-                  <data type="token">
-                     <param name="pattern">[^\p{C}\p{Z}]+</param>
-                  </data>
                </choice>
             </attribute>
          </optional>
@@ -2787,16 +2936,12 @@ Suggested values include: 1] fol; 2] order</a:documentation>
          <ref name="att.global.attribute.xmlid"/>
          <ref name="att.global.change.attribute.change"/>
          <attribute name="rendition">
-            <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">(Darstellungsverweis) verweist auf eine Beschreibung der Darstellung oder Präsentation, die für dieses Element im Quelltext verwendet wurde.
-Suggested values include: 1] #underline</a:documentation>
+            <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">(Darstellungsverweis) verweist auf eine Beschreibung der Darstellung oder Präsentation, die für dieses Element im Quelltext verwendet wurde.</a:documentation>
             <list>
                <oneOrMore>
                   <choice>
                      <value>#underline</value>
                      <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">(Unterstreichung) Bezeichnung des zu modifizierenden Texts durch Unterstreichung. </a:documentation>
-                     <data type="anyURI">
-                        <param name="pattern">\S+</param>
-                     </data>
                   </choice>
                </oneOrMore>
             </list>
@@ -2812,16 +2957,12 @@ Suggested values include: 1] #underline</a:documentation>
          <ref name="att.global.change.attribute.change"/>
          <optional>
             <attribute name="rendition">
-               <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">(Darstellungsverweis) verweist auf eine Beschreibung der Darstellung oder Präsentation, die für dieses Element im Quelltext verwendet wurde.
-Suggested values include: 1] #kurrent</a:documentation>
+               <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">(Darstellungsverweis) verweist auf eine Beschreibung der Darstellung oder Präsentation, die für dieses Element im Quelltext verwendet wurde.</a:documentation>
                <list>
                   <oneOrMore>
                      <choice>
                         <value>#kurrent</value>
                         <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">(Kurrent) Handschriftlicher Text in Kurrentschrift. </a:documentation>
-                        <data type="anyURI">
-                           <param name="pattern">\S+</param>
-                        </data>
                      </choice>
                   </oneOrMore>
                </list>
@@ -2853,8 +2994,7 @@ Suggested values include: 1] #kurrent</a:documentation>
          <ref name="att.global.linking.attribute.corresp"/>
          <optional>
             <attribute name="rendition">
-               <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">(Darstellungsverweis) verweist auf eine Beschreibung der Darstellung oder Präsentation, die für dieses Element im Quelltext verwendet wurde.
-Suggested values include: 1] #dotted-underline; 2] #strike-out; 3] #wavy-line</a:documentation>
+               <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">(Darstellungsverweis) verweist auf eine Beschreibung der Darstellung oder Präsentation, die für dieses Element im Quelltext verwendet wurde.</a:documentation>
                <list>
                   <oneOrMore>
                      <choice>
@@ -2864,9 +3004,6 @@ Suggested values include: 1] #dotted-underline; 2] #strike-out; 3] #wavy-line</a
                         <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">(Durchstreichung) Rücknahme eines Eingriffs durch Durchstreichung der Markierung. </a:documentation>
                         <value>#wavy-line</value>
                         <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">(Gewellte Unterstreichung) Rücknahme eines Eingriffs durch gewellte Unterstreichung der Passage. </a:documentation>
-                        <data type="anyURI">
-                           <param name="pattern">\S+</param>
-                        </data>
                      </choice>
                   </oneOrMore>
                </list>
@@ -2903,6 +3040,44 @@ Suggested values include: 1] #dotted-underline; 2] #strike-out; 3] #wavy-line</a
             </attribute>
          </optional>
          <empty/>
+      </element>
+   </define>
+   <define name="model.persNamePart">
+      <notAllowed/>
+   </define>
+   <define name="model.persNamePart_alternation">
+      <notAllowed/>
+   </define>
+   <define name="model.persNamePart_sequence">
+      <empty/>
+   </define>
+   <define name="model.persNamePart_sequenceOptional">
+      <empty/>
+   </define>
+   <define name="model.persNamePart_sequenceOptionalRepeatable">
+      <empty/>
+   </define>
+   <define name="model.persNamePart_sequenceRepeatable">
+      <notAllowed/>
+   </define>
+   <define name="persName">
+      <element name="persName">
+         <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">(personal name) contains a proper noun or proper-noun phrase referring to a person, possibly including one or more of the person's forenames, surnames, honorifics, added names, etc. [14.2.1. Personal Names]</a:documentation>
+         <ref name="macro.phraseSeq"/>
+         <ref name="att.canonical.attribute.key"/>
+         <empty/>
+      </element>
+   </define>
+   <define name="country">
+      <element name="country">
+         <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">(country) contains the name of a geo-political unit, such as a nation, country, colony, or commonwealth, larger than or administratively superior to a region and smaller than a bloc. [14.2.3. Place Names]</a:documentation>
+         <ref name="macro.phraseSeq"/>
+      </element>
+   </define>
+   <define name="settlement">
+      <element name="settlement">
+         <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">(settlement) contains the name of a settlement such as a city, town, or village identified as a single geo-political or administrative unit. [14.2.3. Place Names]</a:documentation>
+         <ref name="macro.phraseSeq"/>
       </element>
    </define>
    <define name="att.global.rendition.attributes">
