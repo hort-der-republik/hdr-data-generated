@@ -37,11 +37,9 @@
                     <name xml:lang="en">Austrian Science Fund FWF</name>
                     <address>
                         <street>Georg-Coch-Platz 2</street>
-                        <postCode>1010 Wien</postCode>
-                        <placeName>
-                            <country>A</country>
-                            <settlement>Wien</settlement>
-                        </placeName>
+                        <postCode>1010</postCode>
+                        <settlement>Wien</settlement>
+                        <country>Österreich</country>
                     </address>
                 </funder>
             </titleStmt>
