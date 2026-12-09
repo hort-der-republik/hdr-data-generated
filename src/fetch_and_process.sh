@@ -1,10 +1,10 @@
 #!/bin/bash
-echo "Fetching transcriptions from hdr-page2tei-playground"
+echo "Fetching transcriptions from hdr-data-raw"
 rm -rf tmp
 mkdir -p tmp
 
 cd tmp
-curl -f -s -L -O https://github.com/hort-der-republik/hdr-page2tei-playground/archive/refs/heads/main.zip
+curl -f -s -L -O https://github.com/hort-der-republik/hdr-data-raw/archive/refs/heads/main.zip
 if [ ! -f main.zip ]; then
     echo "Error: Failed to download ZIP file"
     exit 1
