@@ -9,7 +9,7 @@ ENTITIES_URL = "https://raw.githubusercontent.com/hort-der-republik/hdr-entities
 
 OUT_DIR = Path("data") / "editions"
 TMP_DIR = Path("tmp")
-INPUT_DIR = TMP_DIR / "hdr-page2tei-playground-main" / "tei"
+INPUT_DIR = TMP_DIR / "hdr-data-raw-main" / "tei"
 FACS_FILE = TMP_DIR / "facs.json"
 
 OUT_DIR.mkdir(parents=True, exist_ok=True)
