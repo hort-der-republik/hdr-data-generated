@@ -80,37 +80,42 @@
                 
                 <note type="sub-dossier">
                     {% if sub_dossier %}
-                    <label xml:lang="en">Part of sub-dossier:</label>
-                    <label xml:lang="de">Teil des Subkonvoluts:</label>
+                    <label xml:lang="en">Carrier is part of sub-dossier:</label>
+                    <label xml:lang="de">Träger ist Teil des Subkonvoluts:</label>
                     <ref xml:lang="en" type="sub-dossier" target="{tbd}">{{ sub_dossier[0].label }} ({{ sub_dossier[0].description_en }})</ref>
                     <ref xml:lang="de" type="sub-dossier" target="{tbd}">{{ sub_dossier[0].label }} ({{ sub_dossier[0].description_de }})</ref>
                     {% endif %}
                 </note>
                 
-                <note type="carrier-next">
-                    <label xml:lang="en">Next carrier:</label>
-                    <label xml:lang="de">Nächster Textträger:</label>
+                <!-- <note type="carrier-next">
+                    <label xml:lang="en">Next carrier in the sub-dossier:</label>
+                    <label xml:lang="de">Nächster Textträger im Subkonvolut:</label>
                     <ref type="carrier-next" target="{tbd}" />
                 </note>
                 <note type="carrier-later">
-                    <label xml:lang="en">Later carrier (genetic order):</label>
-                    <label xml:lang="de">Späterer Textträger (genetische Reihenfolge):</label>
+                    <label xml:lang="en">Later carrier (in later sub-dossier):</label>
+                    <label xml:lang="de">Späterer Textträger (in späterem Subkonvolut):</label>
                     <ref type="carrier-later" target="{tbd}" />
-                </note>
+                </note> -->
                 <note type="archive-folder">
-                    <label xml:lang="en">Part of archive folder:</label>
-                    <label xml:lang="de">Teil der Archivmappe:</label>
+                    <label xml:lang="en">Carrier is part of archive folder:</label>
+                    <label xml:lang="de">Träger ist Teil der Archivmappe:</label>
                     <ref type="archive-folder" target="{tbd}" />
                 </note>
-                <note type="facs-next">
-                    <label xml:lang="en">Next facsimile:</label>
-                    <label xml:lang="de">Nächstes Faksimile:</label>
+                <note type="facs-next"><!-- vorhanden: facs_next -->
+                    <label xml:lang="en">Next facsimile in the sub-dossier:</label>
+                    <label xml:lang="de">Nächstes Faksimile im Subkonvolut:</label>
                     <ref type="facs-next" target="{tbd}" />
                 </note>
-                <note type="facs-later">
-                    <label xml:lang="en">Later facsimile (genetic order):</label>
-                    <label xml:lang="de">Späteres Faksimile (genetische Reihenfolge):</label>
+                <note type="facs-later"><!-- Achtung: Das könnten auch >1 sein! bräuchte dann mehr als einen Button/Link -->
+                    <label xml:lang="en">Later facsimile (in later sub-dossier):</label>
+                    <label xml:lang="de">Späteres Faksimile (in späterem Subkonvolut):</label>
                     <ref type="facs-later" target="{tbd}" />
+                </note>
+                <note type="facs-next">
+                    <label xml:lang="en">First facsimile in next sub-dossier:</label>
+                    <label xml:lang="de">Erstes Faksimile im nächsten Subkonvolut:</label>
+                    <ref type="facs-next" target="{tbd}" />
                 </note>
             </notesStmt>
             <sourceDesc>
