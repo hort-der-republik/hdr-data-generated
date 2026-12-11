@@ -11,11 +11,11 @@
                 <title level="m" type="main" xml:lang="en">
                     Karl Kraus: Der Hort der Republik – Digital Genetic Edition
                 </title>
-                <respStmt>
+                <respStmt><!-- this one is file-specific. to be created from file history from Transkribus API -->
                     <resp xml:lang="de">Transkription, Codierung</resp>
                     <resp xml:lang="en">Transcription, Encoding</resp>
-                    <persName key="https://orcid.org/0000-0001-8609-2433">Bernhard Oberreither</persName><!-- To be created from PAGE XML metadata -->
-                    <persName key="https://orcid.org/0000-0003-3487-3611">Isabella Schwentner</persName><!-- To be created from PAGE XML metadata -->
+                    <persName key="https://orcid.org/0000-0001-8609-2433">Bernhard Oberreither</persName>
+                    <persName key="https://orcid.org/0000-0003-3487-3611">Isabella Schwentner</persName>
                 </respStmt>
                 <respStmt>
                     <resp xml:lang="de">Team – Entwickler:innen</resp>
@@ -71,8 +71,10 @@
                     <licence target="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</licence>
                 </availability>
                 <date>2027</date>
-                <idno type="URL" subtype="hdr">{hdr url of archival view, includes filename}</idno>
+                <!-- ID and filename conventions tbd: -->
+                <idno type="URL" subtype="hdr">{hdr url of archival view, includes filename with html suffix}</idno>
                 <idno type="ID" subtype="transkribus">{tbd}</idno>
+                <idno type="ID" subtype="baserow">{tbd}</idno><!-- = filename minus suffix -->
             </publicationStmt>
             <notesStmt>
                 
