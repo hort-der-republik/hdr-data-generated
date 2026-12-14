@@ -86,17 +86,6 @@
                     <ref xml:lang="de" type="sub-dossier" target="{tbd}">{{ sub_dossier[0].label }} ({{ sub_dossier[0].description_de }})</ref>
                     {% endif %}
                 </note>
-                
-                <!-- <note type="carrier-next">
-                    <label xml:lang="en">Next carrier in the sub-dossier:</label>
-                    <label xml:lang="de">Nächster Textträger im Subkonvolut:</label>
-                    <ref type="carrier-next" target="{tbd}" />
-                </note>
-                <note type="carrier-later">
-                    <label xml:lang="en">Later carrier (in later sub-dossier):</label>
-                    <label xml:lang="de">Späterer Textträger (in späterem Subkonvolut):</label>
-                    <ref type="carrier-later" target="{tbd}" />
-                </note> -->
                 <note type="archive-folder">
                     <label xml:lang="en">Carrier is part of archive folder:</label>
                     <label xml:lang="de">Träger ist Teil der Archivmappe:</label>
@@ -107,20 +96,35 @@
                     <label xml:lang="de">Nächstes Faksimile im Subkonvolut:</label>
                     <ref type="facs-next" target="{tbd}" />
                 </note>
+                <note type="facs-prev"><!-- vorhanden: facs_prev -->
+                    <label xml:lang="en">Previous facsimile in the sub-dossier:</label>
+                    <label xml:lang="de">Voriges Faksimile im Subkonvolut:</label>
+                    <ref type="facs-prev" target="{tbd}" />
+                </note>
                 <note type="facs-later"><!-- Achtung: Das könnten auch >1 sein! bräuchte dann mehr als einen Button/Link -->
                     <label xml:lang="en">Later facsimile (in later sub-dossier):</label>
                     <label xml:lang="de">Späteres Faksimile (in späterem Subkonvolut):</label>
                     <ref type="facs-later" target="{tbd}" />
                 </note>
-                <note type="facs-next">
+                <note type="facs-earlier"><!-- Achtung: Das könnten auch >1 sein! bräuchte dann mehr als einen Button/Link -->
+                    <label xml:lang="en">Earlier facsimile (in earlier sub-dossier):</label>
+                    <label xml:lang="de">Früheres Faksimile (in früherem Subkonvolut):</label>
+                    <ref type="facs-earlier" target="{tbd}" />
+                </note>
+                <note type="facs-subdossier-next">
                     <label xml:lang="en">First facsimile in next sub-dossier:</label>
                     <label xml:lang="de">Erstes Faksimile im nächsten Subkonvolut:</label>
+                    <ref type="facs-next" target="{tbd}" />
+                </note>
+                <note type="facs-subdossier-prev">
+                    <label xml:lang="en">First facsimile in previous sub-dossier:</label>
+                    <label xml:lang="de">Erstes Faksimile im vorigen Subkonvolut:</label>
                     <ref type="facs-next" target="{tbd}" />
                 </note>
             </notesStmt>
             <sourceDesc>
                 <msDesc>
-                    <msIdentifier>
+                    <msIdentifier><!-- erreichbar über carrier table -->
                         <country>Österreich</country>
                         <settlement>Wien</settlement>
                         <repository>Österreichische Nationalbibliothek</repository>
