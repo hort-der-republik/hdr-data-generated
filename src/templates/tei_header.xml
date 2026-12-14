@@ -11,7 +11,8 @@
                 <title level="m" type="main" xml:lang="en">
                     Karl Kraus: Der Hort der Republik – Digital Genetic Edition
                 </title>
-                <respStmt><!-- this one is file-specific. to be created from file history from Transkribus API -->
+                <respStmt>
+                    <!-- this one is file-specific. to be created from file history from Transkribus API -->
                     <resp xml:lang="de">Transkription, Codierung</resp>
                     <resp xml:lang="en">Transcription, Encoding</resp>
                     <persName key="https://orcid.org/0000-0001-8609-2433">Bernhard Oberreither</persName>
@@ -74,10 +75,10 @@
                 <!-- ID and filename conventions tbd: -->
                 <idno type="URL" subtype="hdr">{hdr url of archival view, includes filename with html suffix}</idno>
                 <idno type="ID" subtype="transkribus">{tbd}</idno>
-                <idno type="ID" subtype="baserow">{tbd}</idno><!-- = filename minus suffix -->
+                <idno type="ID" subtype="baserow">{tbd}</idno>
+                <!-- = filename minus suffix -->
             </publicationStmt>
             <notesStmt>
-                
                 <note type="sub-dossier">
                     {% if sub_dossier %}
                     <label xml:lang="en">Carrier is part of sub-dossier:</label>
@@ -91,22 +92,26 @@
                     <label xml:lang="de">Träger ist Teil der Archivmappe:</label>
                     <ref type="archive-folder" target="{tbd}" />
                 </note>
-                <note type="facs-next"><!-- vorhanden: facs_next -->
+                <note type="facs-next">
+                    <!-- vorhanden: facs_next -->
                     <label xml:lang="en">Next facsimile in the sub-dossier:</label>
                     <label xml:lang="de">Nächstes Faksimile im Subkonvolut:</label>
                     <ref type="facs-next" target="{tbd}" />
                 </note>
-                <note type="facs-prev"><!-- vorhanden: facs_prev -->
+                <note type="facs-prev">
+                    <!-- vorhanden: facs_prev -->
                     <label xml:lang="en">Previous facsimile in the sub-dossier:</label>
                     <label xml:lang="de">Voriges Faksimile im Subkonvolut:</label>
                     <ref type="facs-prev" target="{tbd}" />
                 </note>
-                <note type="facs-later"><!-- Achtung: Das könnten auch >1 sein! bräuchte dann mehr als einen Button/Link -->
+                <note type="facs-later">
+                    <!-- Achtung: Das könnten auch >1 sein! bräuchte dann mehr als einen Button/Link -->
                     <label xml:lang="en">Later facsimile (in later sub-dossier):</label>
                     <label xml:lang="de">Späteres Faksimile (in späterem Subkonvolut):</label>
                     <ref type="facs-later" target="{tbd}" />
                 </note>
-                <note type="facs-earlier"><!-- Achtung: Das könnten auch >1 sein! bräuchte dann mehr als einen Button/Link -->
+                <note type="facs-earlier">
+                    <!-- Achtung: Das könnten auch >1 sein! bräuchte dann mehr als einen Button/Link -->
                     <label xml:lang="en">Earlier facsimile (in earlier sub-dossier):</label>
                     <label xml:lang="de">Früheres Faksimile (in früherem Subkonvolut):</label>
                     <ref type="facs-earlier" target="{tbd}" />
@@ -124,12 +129,31 @@
             </notesStmt>
             <sourceDesc>
                 <msDesc>
-                    <msIdentifier><!-- erreichbar über carrier table -->
-                        <country>Österreich</country>
-                        <settlement>Wien</settlement>
-                        <repository>Österreichische Nationalbibliothek</repository>
-                        <collection>Literaturarchiv</collection>
-                        <idno type="shelfmark">Cod. Ser. n. 30530–30533</idno>
+                    <msIdentifier>
+                        {% if carrier is defined and carrier and carrier[0] %}
+                        {% set carrier_info = carrier[0] %}
+                        {% if carrier_info.sub_dossier is defined and carrier_info.sub_dossier and carrier_info.sub_dossier[0] %}
+                        {% set sub_dossier_info = carrier_info.sub_dossier[0] %}
+                        {% if sub_dossier_info.sub_dossier_provenance is defined and sub_dossier_info.sub_dossier_provenance and sub_dossier_info.sub_dossier_provenance[0] %}
+                        {% set provenance = sub_dossier_info.sub_dossier_provenance[0] %}
+                        {% if provenance.country %}
+                        <country>{{ provenance.country }}</country>
+                        {% endif %}
+                        {% if provenance.settlement %}
+                        <settlement>{{ provenance.settlement }}</settlement>
+                        {% endif %}
+                        {% if provenance.repository %}
+                        <repository>{{ provenance.repository }}</repository>
+                        {% endif %}
+                        {% if provenance.collection %}
+                        <collection>{{ provenance.collection }}</collection>
+                        {% endif %}
+                        {% if provenance.shelfmark %}
+                        <idno type="shelfmark">{{ provenance.shelfmark }}</idno>
+                        {% endif %}
+                        {% endif %}
+                        {% endif %}
+                        {% endif %}
                         <idno type="fol" xml:lang="en">leaf {{ folio_page }}</idno>
                         <idno type="fol" xml:lang="de">Blatt {{ folio_page }}</idno>
                     </msIdentifier>
