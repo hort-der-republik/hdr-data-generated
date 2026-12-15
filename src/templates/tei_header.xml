@@ -181,7 +181,7 @@
                         <surrogates>
                             <bibl>
                                 <note type="facsimile">
-                                    Faksimile erstellt von: {{ facs_creator }}
+                                    Faksimile erstellt von: {{ facs_creator.value }}
                                 </note>
                                 <ref target="{{ facs_iiif_id }}" />
                             </bibl>

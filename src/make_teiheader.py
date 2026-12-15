@@ -15,7 +15,12 @@ FACS_FILE = TMP_DIR / "facs.json"
 OUT_DIR.mkdir(parents=True, exist_ok=True)
 TMP_DIR.mkdir(exist_ok=True)
 
-env = Environment(loader=FileSystemLoader("src/templates"), undefined=StrictUndefined)
+env = Environment(
+    loader=FileSystemLoader("src/templates"),
+    undefined=StrictUndefined,
+    trim_blocks=True,
+    lstrip_blocks=True,
+)
 template = env.get_template("tei_header.xml")
 
 
