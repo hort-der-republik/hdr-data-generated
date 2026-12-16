@@ -25,12 +25,14 @@
                 Sprache ist damit eine Teilmenge von TEI-All. </p>
             <schemaSpec ident="hdr-documentary-schema" start="TEI" docLang="de" targetLang="de">
                 <moduleRef key="core"
-                    include="p head author title add cb choice corr del gap graphic hi l lb lg ptr quote sic unclear respStmt publisher name resp address street postCode"/>
+                    include="p head title add cb choice corr del gap graphic hi l lb lg ptr quote sic unclear respStmt publisher name resp address street postCode ref date note label bibl"/>
                 <moduleRef key="tei"/>
                 <moduleRef key="header"
-                    include="teiHeader fileDesc titleStmt publicationStmt sourceDesc profileDesc creation change listChange principal funder"/>
+                    include="teiHeader fileDesc titleStmt publicationStmt sourceDesc profileDesc creation change listChange principal funder availability licence idno notesStmt extent"/>
+                <moduleRef key="msdescription"
+                    include="msDesc msIdentifier repository collection msContents msItem physDesc objectDesc supportDesc support dimensions height width condition additional surrogates"/>
                 <moduleRef key="textstructure" include="TEI text body div byline dateline"/>
-                <moduleRef key="linking" include="anchor seg"/>
+                <moduleRef key="linking" include="anchor seg ab"/>
                 <moduleRef key="analysis" include="pc"/>
                 <moduleRef key="gaiji" include="g"/>
                 <moduleRef key="transcr"
@@ -44,7 +46,7 @@
                     </attList>
                 </classSpec>
                 <classRef key="att.global.rendition" include="rendition"/>
-                <classRef key="att.dimensions" include="extent"/>
+                <classRef key="att.dimensions" include="extent unit"/>
                 <classRef key="att.media" include="width height"/>
                 <classRef key="att.pointing" include="target"/>
                 <classRef key="att.coordinated" include="lrx lry points"/>
@@ -65,12 +67,15 @@
                 <classSpec ident="att.sortable" mode="delete" module="tei" type="atts"/>
                 <classSpec ident="att.written" mode="delete" module="tei" type="atts"/>
                 <classSpec ident="att.datable" mode="delete" module="tei" type="atts"/>
+                <classSpec ident="att.calendarSystem" mode="delete" module="tei" type="atts"/>
                 <classSpec ident="att.naming" mode="delete" module="tei" type="atts"/>
                 <classSpec ident="att.personal" mode="delete" module="tei" type="atts"/>
                 <classSpec ident="att.transcriptional" mode="delete" module="tei" type="atts"/>
                 <classSpec ident="att.timed" mode="delete" module="tei" type="atts"/>
                 <classSpec ident="att.linguistic" mode="delete" module="analysis" type="atts"/>
                 <classSpec ident="att.global.analytic" mode="delete" module="analysis" type="atts"/>
+                <classSpec ident="att.msClass" mode="delete" module="msdescription" type="atts"/>
+                <classSpec ident="att.msExcerpt" mode="delete" module="msdescription" type="atts"/>
                 <classSpec ident="att.fragmentable" mode="change" type="atts">
                     <attList>
                         <attDef ident="part" mode="change">
@@ -151,6 +156,7 @@
                         <sequence>
                             <elementRef key="titleStmt"/>
                             <elementRef key="publicationStmt"/>
+                            <elementRef key="notesStmt"/>
                             <elementRef key="sourceDesc"/>
                         </sequence>
                     </content>
@@ -213,6 +219,21 @@
                         <memberOf key="att.canonical" mode="delete"/>
                     </classes>
                 </elementSpec>
+                <elementSpec ident="publisher" mode="change" module="core">
+                    <classes mode="change">
+                        <memberOf key="att.global" mode="delete"/>
+                    </classes>
+                    <content>
+                        <sequence>
+                            <elementRef key="name"/>
+                            <elementRef key="address"/>
+                            <elementRef key="ref"/>
+                        </sequence>
+                    </content>
+                    <attList>
+                        <attDef ident="ref" mode="delete"/>
+                    </attList>
+                </elementSpec>
                 <elementSpec ident="name" mode="change" module="core">
                     <classes mode="change">
                         <memberOf key="att.typed" mode="delete"/>
@@ -237,13 +258,21 @@
                         <memberOf key="att.typed" mode="delete"/>
                         <memberOf key="att.canonical" mode="delete"/>
                     </classes>
+                    <content>
+                        <sequence>
+                            <elementRef key="street"/>
+                            <elementRef key="postCode"/>
+                            <elementRef key="settlement"/>
+                            <elementRef key="country"/>
+                        </sequence>
+                    </content>
                     <attList>
                         <attDef ident="role" mode="delete"/>
                     </attList>
                 </elementSpec>
                 <elementSpec ident="street" mode="change" module="core">
                     <classes mode="change">
-                        <memberOf key="att.global" mode="delete"></memberOf>
+                        <memberOf key="att.global" mode="delete"/>
                     </classes>
                 </elementSpec>
                 <elementSpec ident="postCode" mode="change" module="core">
@@ -261,6 +290,228 @@
                     <classes mode="change">
                         <memberOf key="att.global" mode="delete"/>
                         <memberOf key="att.typed" mode="delete"/>
+                    </classes>
+                </elementSpec>
+                <elementSpec ident="ref" mode="change" module="core">
+                    <classes mode="change">
+                        <memberOf key="att.global" mode="delete"/>
+                    </classes>
+                    <attList>
+                        <attDef ident="subtype" mode="delete"/>
+                    </attList>
+                </elementSpec>
+                <elementSpec ident="availability" mode="change" module="header">
+                    <classes mode="change">
+                        <memberOf key="att.global" mode="delete"/>
+                    </classes>
+                    <attList>
+                        <attDef ident="status" mode="delete"/>
+                    </attList>
+                </elementSpec>
+                <elementSpec ident="licence" mode="change" module="header">
+                    <classes mode="change">
+                        <memberOf key="att.global" mode="delete"/>
+                    </classes>
+                </elementSpec>
+                <elementSpec ident="date" mode="change" module="core">
+                    <classes mode="change">
+                        <memberOf key="att.global" mode="delete"/>
+                        <memberOf key="att.typed" mode="delete"/>
+                        <memberOf key="att.canonical" mode="delete"/>
+                        <memberOf key="att.dimensions" mode="delete"/>
+                    </classes>
+                </elementSpec>
+                <elementSpec ident="idno" mode="change" module="header">
+                    <attList>
+                        <attDef ident="xml:id" mode="delete"/>
+                        <attDef ident="n" mode="delete"/>
+                        <attDef ident="change" mode="delete"/>
+                        <attDef ident="facs" mode="delete"/>
+                        <attDef ident="corresp" mode="delete"/>
+                        <attDef ident="next" mode="delete"/>
+                        <attDef ident="prev" mode="delete"/>
+                        <attDef ident="rendition" mode="delete"/>
+                        <attDef ident="cert" mode="delete"/>
+                        <attDef ident="resp" mode="delete"/>
+                        <attDef ident="source" mode="delete"/>
+                    </attList>
+                </elementSpec>
+                <elementSpec ident="notesStmt" mode="change" module="header">
+                    <classes mode="change">
+                        <memberOf key="att.global" mode="delete"/>
+                    </classes>
+                </elementSpec>
+                <elementSpec ident="note" mode="change" module="core">
+                    <classes mode="change">
+                        <memberOf key="att.global" mode="delete"/>
+                        <memberOf key="att.pointing" mode="delete"/>
+                        <memberOf key="att.placement" mode="delete"/>
+                        <memberOf key="att.anchoring" mode="delete"/>
+                    </classes>
+                    <content>
+                        <alternate>
+                            <textNode/>
+                            <sequence>
+                                <elementRef key="label" minOccurs="2" maxOccurs="2"/>
+                                <elementRef key="ref"/>
+                            </sequence>
+                        </alternate>
+                    </content>
+                    <attList>
+                        <attDef ident="subtype" mode="delete"/>
+                        <attDef ident="type" mode="change">
+                            <valList type="closed" mode="replace">
+                                <valItem ident="sub-dossier"/>
+                                <valItem ident="carrier-next"/>
+                                <valItem ident="carrier-later"/>
+                                <valItem ident="archive-folder"/>
+                                <valItem ident="facs-next"/>
+                                <valItem ident="facs-later"/>
+                                <valItem ident="facsimile"/>
+                                <valItem ident="facs-prev"/>
+                                <valItem ident="facs-prev"/>
+                                <valItem ident="facs-earlier"/>
+                                <valItem ident="facs-subdossier-next"/>
+                                <valItem ident="facs-subdossier-prev"/>
+                            </valList>
+                        </attDef>
+                    </attList>
+                </elementSpec>
+                <elementSpec ident="label" mode="change" module="msdescription">
+                    <classes mode="change">
+                        <memberOf key="att.typed" mode="delete"/>
+                        <memberOf key="att.placement" mode="delete"/>
+                    </classes>
+                    <attList>
+                        <attDef ident="xml:id" mode="delete"/>
+                        <attDef ident="n" mode="delete"/>
+                        <attDef ident="change" mode="delete"/>
+                        <attDef ident="facs" mode="delete"/>
+                        <attDef ident="corresp" mode="delete"/>
+                        <attDef ident="next" mode="delete"/>
+                        <attDef ident="prev" mode="delete"/>
+                        <attDef ident="rendition" mode="delete"/>
+                        <attDef ident="cert" mode="delete"/>
+                        <attDef ident="resp" mode="delete"/>
+                        <attDef ident="source" mode="delete"/>
+                    </attList>
+                </elementSpec>
+                <elementSpec ident="msDesc" mode="change" module="msdescription">
+                    <classes mode="change">
+                        <memberOf key="att.global" mode="delete"/>
+                        <memberOf key="att.typed" mode="delete"/>
+                    </classes>
+                </elementSpec>
+                <elementSpec ident="msIdentifier" mode="change" module="msdescription">
+                    <classes mode="change">
+                        <memberOf key="att.global" mode="delete"/>
+                    </classes>
+                </elementSpec>
+
+                <elementSpec ident="msContents" mode="change" module="msdescription">
+                    <classes mode="change">
+                        <memberOf key="att.global" mode="delete"/>
+                    </classes>
+                </elementSpec>
+                <elementSpec ident="repository" mode="change" module="msdescription">
+                    <classes mode="change">
+                        <memberOf key="att.global" mode="delete"/>
+                    </classes>
+                </elementSpec>
+                <elementSpec ident="collection" mode="change" module="msdescription">
+                    <classes mode="change">
+                        <memberOf key="att.global" mode="delete"/>
+                        <memberOf key="att.typed" mode="delete"/>
+                    </classes>
+                </elementSpec>
+                <elementSpec ident="msItem" mode="change" module="msdescription">
+                    <classes mode="change">
+                        <memberOf key="att.global" mode="delete"/>
+                    </classes>
+                    <content>
+                        <elementRef key="ab" minOccurs="2" maxOccurs="2"/>
+                    </content>
+                </elementSpec>
+                <elementSpec ident="ab" mode="change" module="linking">
+                    <classes mode="change">
+                        <memberOf key="att.typed" mode="delete"/>
+                        <memberOf key="att.fragmentable" mode="delete"/>
+                    </classes>
+                    <attList>
+                        <attDef ident="xml:id" mode="delete"/>
+                        <attDef ident="n" mode="delete"/>
+                        <attDef ident="change" mode="delete"/>
+                        <attDef ident="facs" mode="delete"/>
+                        <attDef ident="corresp" mode="delete"/>
+                        <attDef ident="next" mode="delete"/>
+                        <attDef ident="prev" mode="delete"/>
+                        <attDef ident="rendition" mode="delete"/>
+                        <attDef ident="cert" mode="delete"/>
+                        <attDef ident="resp" mode="delete"/>
+                        <attDef ident="source" mode="delete"/>
+                    </attList>
+                </elementSpec>
+                <elementSpec ident="physDesc" mode="change" module="msdescription">
+                    <classes mode="change">
+                        <memberOf key="att.global" mode="delete"/>
+                    </classes>
+                </elementSpec>
+                <elementSpec ident="objectDesc" mode="change" module="msdescription">
+                    <classes mode="change">
+                        <memberOf key="att.global" mode="delete"/>
+                    </classes>
+                    <attList>
+                        <attDef ident="form" mode="delete"/>
+                    </attList>
+                </elementSpec>
+                <elementSpec ident="supportDesc" mode="change" module="msdescription">
+                    <classes mode="change">
+                        <memberOf key="att.global" mode="delete"/>
+                    </classes>
+                    <attList>
+                        <attDef ident="material" mode="delete"/>
+                    </attList>
+                </elementSpec>
+                <elementSpec ident="support" mode="change" module="msdescription">
+                    <classes mode="change">
+                        <memberOf key="att.global" mode="delete"/>
+                    </classes>
+                </elementSpec>
+                <elementSpec ident="extent" mode="change" module="header">
+                    <classes mode="change">
+                        <memberOf key="att.global" mode="delete"/>
+                    </classes>
+                </elementSpec>
+                <elementSpec ident="dimensions" mode="change" module="msdescription">
+                    <classes mode="change">
+                        <memberOf key="att.global" mode="delete"/>
+                    </classes>
+                </elementSpec>
+                <elementSpec ident="height" mode="change" module="msdescription">
+                    <classes mode="change">
+                        <memberOf key="att.global" mode="delete"/>
+                        <memberOf key="att.dimensions" mode="delete"/>
+                    </classes>
+                </elementSpec>
+                <elementSpec ident="width" mode="change" module="msdescription">
+                    <classes mode="change">
+                        <memberOf key="att.global" mode="delete"/>
+                        <memberOf key="att.dimensions" mode="delete"/>
+                    </classes>
+                </elementSpec>
+                <elementSpec ident="condition" mode="change" module="msdescription">
+                    <classes mode="change">
+                        <memberOf key="att.global" mode="delete"/>
+                    </classes>
+                </elementSpec>
+                <elementSpec ident="additional" mode="change" module="msdescription">
+                    <classes mode="change">
+                        <memberOf key="att.global" mode="delete"/>
+                    </classes>
+                </elementSpec>
+                <elementSpec ident="bibl" mode="change" module="core">
+                    <classes mode="change">
+                        <memberOf key="att.global" mode="delete"/>
                     </classes>
                 </elementSpec>
                 <elementSpec ident="sourceDesc" mode="change" module="header">
@@ -295,13 +546,9 @@
                     <content>
                         <elementRef key="change" minOccurs="1" maxOccurs="unbounded"/>
                     </content>
-                    <attList>
-                        <attDef ident="ordered" mode="delete"/>
-                    </attList>
                 </elementSpec>
                 <elementSpec ident="change" mode="change" module="header">
                     <classes mode="change">
-                        <memberOf key="att.datable" mode="delete"/>
                         <memberOf key="att.typed" mode="delete"/>
                     </classes>
                     <attList>
