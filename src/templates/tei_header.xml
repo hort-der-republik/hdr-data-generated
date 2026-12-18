@@ -180,9 +180,10 @@
                     <additional>
                         <surrogates>
                             <bibl>
-                                <note type="facsimile">
-                                    Faksimile erstellt von: {{ facs_creator.value }}
-                                </note>
+                                <respStmt>
+                                    <resp>Digitisation</resp>
+                                    <orgName key={tbd}>{{ facs_creator.value }}</orgName>
+                                </respStmt>
                                 <ref target="{{ facs_iiif_id }}" />
                             </bibl>
                         </surrogates>
