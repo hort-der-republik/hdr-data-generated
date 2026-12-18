@@ -37,7 +37,7 @@
                 <moduleRef key="gaiji" include="g"/>
                 <moduleRef key="transcr"
                     include="facsimile surface zone delSpan fw subst listTranspose metamark mod retrace transpose undo"/>
-                <moduleRef key="namesdates" include="persName settlement country"/>
+                <moduleRef key="namesdates" include="persName settlement country orgName"/>
                 <!-- only include the attributes and attribute classes we need -->
                 <classSpec ident="att.global" mode="change" module="tei" type="atts">
                     <attList>
@@ -238,6 +238,9 @@
                     <classes mode="change">
                         <memberOf key="att.typed" mode="delete"/>
                     </classes>
+                    <content>
+                        <textNode/>
+                    </content>
                     <attList>
                         <attDef ident="xml:id" mode="delete"/>
                         <attDef ident="n" mode="delete"/>
@@ -274,28 +277,43 @@
                     <classes mode="change">
                         <memberOf key="att.global" mode="delete"/>
                     </classes>
+                    <content>
+                        <textNode/>
+                    </content>
                 </elementSpec>
                 <elementSpec ident="postCode" mode="change" module="core">
                     <classes mode="change">
                         <memberOf key="att.global" mode="delete"/>
                     </classes>
+                    <content>
+                        <textNode/>
+                    </content>
                 </elementSpec>
                 <elementSpec ident="settlement" mode="change" module="namesdates">
                     <classes mode="change">
                         <memberOf key="att.global" mode="delete"/>
                         <memberOf key="att.typed" mode="delete"/>
                     </classes>
+                    <content>
+                        <textNode/>
+                    </content>
                 </elementSpec>
                 <elementSpec ident="country" mode="change" module="namesdates">
                     <classes mode="change">
                         <memberOf key="att.global" mode="delete"/>
                         <memberOf key="att.typed" mode="delete"/>
                     </classes>
+                    <content>
+                        <textNode/>
+                    </content>
                 </elementSpec>
                 <elementSpec ident="ref" mode="change" module="core">
                     <classes mode="change">
                         <memberOf key="att.global" mode="delete"/>
                     </classes>
+                    <content>
+                        <textNode/>
+                    </content>
                     <attList>
                         <attDef ident="subtype" mode="delete"/>
                     </attList>
@@ -304,6 +322,9 @@
                     <classes mode="change">
                         <memberOf key="att.global" mode="delete"/>
                     </classes>
+                    <content>
+                        <classRef key="model.availabilityPart"/>
+                    </content>
                     <attList>
                         <attDef ident="status" mode="delete"/>
                     </attList>
@@ -312,6 +333,9 @@
                     <classes mode="change">
                         <memberOf key="att.global" mode="delete"/>
                     </classes>
+                    <content>
+                        <textNode/>
+                    </content>
                 </elementSpec>
                 <elementSpec ident="date" mode="change" module="core">
                     <classes mode="change">
@@ -320,8 +344,14 @@
                         <memberOf key="att.canonical" mode="delete"/>
                         <memberOf key="att.dimensions" mode="delete"/>
                     </classes>
+                    <content>
+                        <textNode/>
+                    </content>
                 </elementSpec>
                 <elementSpec ident="idno" mode="change" module="header">
+                    <content>
+                        <textNode/>
+                    </content>
                     <attList>
                         <attDef ident="xml:id" mode="delete"/>
                         <attDef ident="n" mode="delete"/>
@@ -382,6 +412,9 @@
                         <memberOf key="att.typed" mode="delete"/>
                         <memberOf key="att.placement" mode="delete"/>
                     </classes>
+                    <content>
+                        <textNode/>
+                    </content>
                     <attList>
                         <attDef ident="xml:id" mode="delete"/>
                         <attDef ident="n" mode="delete"/>
@@ -401,11 +434,30 @@
                         <memberOf key="att.global" mode="delete"/>
                         <memberOf key="att.typed" mode="delete"/>
                     </classes>
+                    <content>
+                        <sequence>
+                            <elementRef key="msIdentifier"/>
+                            <elementRef key="msContents"/>
+                            <elementRef key="physDesc"/>
+                            <elementRef key="additional"/>
+                        </sequence>
+                    </content>
                 </elementSpec>
                 <elementSpec ident="msIdentifier" mode="change" module="msdescription">
                     <classes mode="change">
                         <memberOf key="att.global" mode="delete"/>
                     </classes>
+                    <content>
+                        <sequence>
+                            <elementRef key="country"/>
+                            <elementRef key="settlement"/>
+                            <elementRef key="institution"/>
+                            <elementRef key="repository"/>
+                            <elementRef key="collection"/>
+                            <elementRef key="idno" minOccurs="1"
+                                maxOccurs="3"/>
+                        </sequence>
+                    </content>
                 </elementSpec>
 
                 <elementSpec ident="msContents" mode="change" module="msdescription">
@@ -518,6 +570,19 @@
                     <classes mode="change">
                         <memberOf key="att.global" mode="delete"/>
                     </classes>
+                </elementSpec>
+                <elementSpec ident="orgName" mode="change" module="namesdates">
+                    <classes mode="change">
+                        <memberOf key="att.global" mode="delete"/>
+                        <memberOf key="att.typed" mode="delete"/>
+                        <memberOf key="att.canonical"/>
+                    </classes>
+                    <content>
+                        <textNode/>
+                    </content>
+                    <attList>
+                        <attDef ident="ref" mode="delete"/>
+                    </attList>
                 </elementSpec>
                 <elementSpec ident="profileDesc" mode="change" module="header">
                     <classes mode="change">
